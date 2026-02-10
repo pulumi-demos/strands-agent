@@ -3,6 +3,7 @@
 
 import logging
 import sys
+import os
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 import pet_store_agent
 
@@ -51,9 +52,13 @@ def handler(payload):
 if __name__ == "__main__":
     logger.info("=== Starting AgentCore application ===")
     logger.info(f"Python version: {sys.version}")
+    logger.info(f"Environment variables: KNOWLEDGE_BASE_1_ID={os.environ.get('KNOWLEDGE_BASE_1_ID')}")
+    logger.info(f"Environment variables: KNOWLEDGE_BASE_2_ID={os.environ.get('KNOWLEDGE_BASE_2_ID')}")
+    logger.info(f"Environment variables: SYSTEM_FUNCTION_1_NAME={os.environ.get('SYSTEM_FUNCTION_1_NAME')}")
+    logger.info(f"Environment variables: SYSTEM_FUNCTION_2_NAME={os.environ.get('SYSTEM_FUNCTION_2_NAME')}")
     try:
-        logger.info("Calling app.run(host='0.0.0.0', port=8080)...")
-        app.run(host="0.0.0.0", port=8080)
+        logger.info("Calling app.run()...")
+        app.run()
     except Exception as e:
         logger.error(f"Failed to start app: {e}", exc_info=True)
         sys.exit(1)

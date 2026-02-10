@@ -323,7 +323,7 @@ ecr_token = aws.ecr.get_authorization_token_output(registry_id=current.account_i
 # Build and push Docker image
 image = docker_build.Image("strands-agent-image",
     context=docker_build.BuildContextArgs(location="."),
-    dockerfile=docker_build.DockerfileArgs(inline=pulumi.Output.all(region.name, current.account_id).apply(lambda args: f"""FROM --platform=linux/arm64 public.ecr.aws/docker/library/python:3.12-slim-bookworm
+    dockerfile=docker_build.DockerfileArgs(inline=pulumi.Output.all(region.name, current.account_id).apply(lambda args: f"""FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.11-arm64
 
 WORKDIR /app
 
@@ -339,7 +339,7 @@ ENV PYTHONUNBUFFERED=1
 
 EXPOSE 8080
 
-CMD ["opentelemetry-instrument", "python", "agentcore_entrypoint.py"]
+CMD ["python", "-u", "ultra_simple_test.py"]
 """)),
     platforms=[docker_build.Platform.LINUX_ARM64],
     push=True,
@@ -408,6 +408,9 @@ agentcore_runtime = aws.bedrock.AgentcoreAgentRuntime("strands-runtime",
     ),
     network_configuration=aws.bedrock.AgentcoreAgentRuntimeNetworkConfigurationArgs(
         network_mode="PUBLIC"
+    ),
+    protocol_configuration=aws.bedrock.AgentcoreAgentRuntimeProtocolConfigurationArgs(
+        server_protocol="HTTP"
     ),
     environment_variables=pulumi.Output.all(
         region.name,
