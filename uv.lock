@@ -283,6 +283,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pulumi-aws-native"
+version = "1.53.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "parver" },
+    { name = "pulumi" },
+    { name = "semver" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ad/c0/08393558ea5cb34e4b952ff4de480c8d4190bbbdf628f5674b30fab55c5b/pulumi_aws_native-1.53.0.tar.gz", hash = "sha256:f10d1f1326ec375e31974dddbe813c5364dd9c16201f430619fc537c7f5b297b", size = 8306250, upload-time = "2026-02-09T08:27:43.033Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2c/aa/4fd4493f98eeb94c1b7dfe74ea0780fd6feca7bc8501ae2861ee46e6f31a/pulumi_aws_native-1.53.0-py3-none-any.whl", hash = "sha256:c003692c331d325d4beb3ebe64fc6b37969788ff6084237e8790361b78cb45f9", size = 11713454, upload-time = "2026-02-09T08:27:40.071Z" },
+]
+
+[[package]]
 name = "pulumi-command"
 version = "1.1.3"
 source = { registry = "https://pypi.org/simple" }
@@ -412,6 +426,7 @@ dependencies = [
     { name = "opensearch-py" },
     { name = "pulumi" },
     { name = "pulumi-aws" },
+    { name = "pulumi-aws-native" },
     { name = "pulumi-command" },
     { name = "pulumi-docker-build" },
 ]
@@ -422,6 +437,7 @@ requires-dist = [
     { name = "opensearch-py", specifier = ">=3.1.0" },
     { name = "pulumi", specifier = ">=3.0.0,<4.0.0" },
     { name = "pulumi-aws", specifier = ">=7.0.0,<8.0.0" },
+    { name = "pulumi-aws-native", specifier = ">=1.0.0" },
     { name = "pulumi-command", specifier = ">=1.1.3" },
     { name = "pulumi-docker-build", specifier = ">=0.1.0a1770098055" },
 ]
